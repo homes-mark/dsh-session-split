@@ -90,7 +90,11 @@ window.__ModuleLoader__.load({
         const controller = new AbortController();
         const messageFor = (cause) => cause && typeof cause.message === 'string' ? cause.message : String(cause);
         try {
-          reference = sessions.retain(sessionId, { source: 'sidebarChat', signal: controller.signal });
+          reference = sessions.retain(sessionId, {
+            source: 'sidebarChat',
+            signal: controller.signal,
+            facets: { conversation: true },
+          });
           setState({ id: sessionId, reference, ready: false, error: '' });
           reference.ready.then(() => {
             if (active) setState({ id: sessionId, reference, ready: true, error: '' });
@@ -247,7 +251,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'sessions', 'locale', 'sidebarRight', 'uiSession'],
+      inject: ['slots', 'sessions', 'locale', 'sidebarRight', 'uiSession', 'uiSession.sessionStatus'],
       apply(ctx) {
         return ctx.effect(() => {
           const locale = ctx.get('locale');

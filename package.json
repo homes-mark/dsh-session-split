@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-session-split",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "private": true,
   "description": "Open any session from its left-sidebar context menu in a full native conversation panel on the right.",
   "type": "module",
@@ -32,8 +32,18 @@
     },
     "client": {
       "platform": "web",
-      "immediately": true
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-session-status",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
     }
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.3 <0.4.0"
   },
   "license": "MIT",
   "repository": {
